@@ -93,8 +93,8 @@ def move_circle():
         draw_boy(x, y)
 
 while True:
-    # move_rectangle()
+    move_rectangle()
     move_triangle()
-    # move_circle()
+    move_circle()
 
 close_canvas()
