@@ -5,6 +5,10 @@ open_canvas()
 
 boy = load_image('character.png')
 
+bumper = 50
+height = get_canvas_height()
+width = get_canvas_width()
+
 def draw_boy(x, y):
     clear_canvas_now()
     boy.draw_now(x, y)
@@ -14,8 +18,8 @@ def draw_boy(x, y):
 
 def move_top():
     print('Move Top')
-    for x in range(0, 800, 5):
-        draw_boy(x, 550)
+    for x in range(0 + bumper, width - bumper, 5):
+        draw_boy(x, height - bumper)
     pass
 
 
@@ -26,8 +30,8 @@ def move_left():
 
 def move_bottom():
     print('Move bottom')
-    for x in range(800, 0, -5):
-        draw_boy(x, 50)
+    for x in range(width - bumper, 0 + bumper, -5):
+        draw_boy(x, 0 + bumper)
     pass
 
 
@@ -39,9 +43,9 @@ def move_right():
 def move_rectangle():
     print('Move Rectangle')
     move_top()
-    move_left()
-    move_bottom()
     move_right()
+    move_bottom()
+    move_left()
     pass
 
 def move_triangle():
