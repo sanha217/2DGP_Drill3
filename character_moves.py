@@ -26,6 +26,8 @@ def move_top():
 
 def move_left():
     print('Move Left')
+    for y in range(0 + bumper, height - bumper, speed):
+        draw_boy(0 + bumper, y)
     pass
 
 
