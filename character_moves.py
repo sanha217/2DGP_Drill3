@@ -17,40 +17,48 @@ def draw_boy(x, y):
     pass
 
 
-def move_top():
+def move_top(start, end):
     print('Move Top')
-    for x in range(0 + bumper, width - bumper, speed):
+
+    sign = 1 if start < end else -1
+    for x in range(start, end, sign * speed):
         draw_boy(x, height - bumper)
     pass
 
 
-def move_left():
+def move_left(start, end):
     print('Move Left')
-    for y in range(0 + bumper, height - bumper, speed):
+
+    sign = 1 if start < end else -1
+    for y in range(start, end, sign * speed):
         draw_boy(0 + bumper, y)
     pass
 
 
-def move_bottom():
+def move_bottom(start, end):
     print('Move bottom')
-    for x in range(width - bumper, 0 + bumper, -speed):
+
+    sign = 1 if start < end else -1
+    for x in range(start, end, sign * speed):
         draw_boy(x, 0 + bumper)
     pass
 
 
-def move_right():
+def move_right(start, end):
     print('Move Right')
-    for y in range(height - bumper, 0 + bumper, -speed):
+
+    sign = 1 if start < end else -1
+    for y in range(start, end, sign * speed):
         draw_boy(width - bumper, y)
     pass
 
 
 def move_rectangle():
     print('Move Rectangle')
-    move_top()
-    move_right()
-    move_bottom()
-    move_left()
+    move_top(0 + bumper, width - bumper)
+    move_right(height - bumper, 0 + bumper)
+    move_bottom(width - bumper, 0 + bumper)
+    move_left(0 + bumper, height - bumper)
     pass
 
 def move_triangle():
