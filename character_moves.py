@@ -1,4 +1,5 @@
 from pico2d import *
+import math
 
 open_canvas()
 
@@ -23,12 +24,16 @@ def move_triangle():
 
 def move_circle():
     print('Move Circle')
-    draw_boy(400, 300)
+    r = 200
+    for deg in range(0, 360):
+        x = r * math.cos(math.radians(deg)) + 400
+        y = r * math.sin(math.radians(deg)) + 300
+        draw_boy(x, y)
     pass
 
 while True:
-    move_rectangle()
-    move_triangle()
+    # move_rectangle()
+    # move_triangle()
     move_circle()
     pass
 
