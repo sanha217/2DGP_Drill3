@@ -4,12 +4,15 @@ open_canvas()
 
 
 def move_rectangle():
+    print('Move Rectangle')
     pass
 
 def move_triangle():
+    print('Move Triangle')
     pass
 
 def move_circle():
+    print('Move Circle')
     pass
 
 while True:
