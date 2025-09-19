@@ -63,7 +63,8 @@ def move_diagonal(start, end):
     end_x = end[0]
     end_y = end[1]
 
-    step = speed * 2
+    distance = math.sqrt((end_x - start_x) ** 2 + (end_y - start_y) ** 2)
+    step = distance / speed
     step = int(step)
 
     dx = (end_x - start_x) / step
@@ -81,7 +82,6 @@ def move_triangle():
     move_diagonal((width - bumper * 2, 0 + bumper), (400, height - bumper))
     move_diagonal((400, height - bumper), (0 + bumper * 2, 0 + bumper))
     move_bottom(0 + bumper * 2, start_x)
-    draw_boy(400, 300)
 
 def move_circle():
     print('Move Circle')
@@ -96,6 +96,5 @@ while True:
     # move_rectangle()
     move_triangle()
     # move_circle()
-    break
 
 close_canvas()
