@@ -62,8 +62,9 @@ def move_triangle():
 
 def move_circle():
     print('Move Circle')
-    r = 200
-    for deg in range(0, 360, speed):
+    r = 250
+    for deg in range(360, 0, -speed):
+        deg += 270
         x = r * math.cos(math.radians(deg)) + 400
         y = r * math.sin(math.radians(deg)) + 300
         draw_boy(x, y)
