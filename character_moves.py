@@ -26,6 +26,8 @@ def move_left():
 
 def move_bottom():
     print('Move bottom')
+    for x in range(800, 0, -5):
+        draw_boy(x, 50)
     pass
 
 
