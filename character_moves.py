@@ -56,8 +56,31 @@ def move_rectangle():
     move_left(height - bumper, 0 + bumper)
     move_bottom(0 + bumper, start_x)
 
+
+def move_diagonal(start, end):
+    start_x = start[0]
+    start_y = start[1]
+    end_x = end[0]
+    end_y = end[1]
+
+    step = speed * 2
+    step = int(step)
+
+    dx = (end_x - start_x) / step
+    dy = (end_y - start_y) / step
+
+    for i in range(step):
+        start_x += dx
+        start_y += dy
+        draw_boy(start_x, start_y)
+
 def move_triangle():
     print('Move Triangle')
+    start_x = 400
+    move_bottom(start_x, width - bumper * 2)
+    move_diagonal((width - bumper * 2, 0 + bumper), (400, height - bumper))
+    move_diagonal((400, height - bumper), (0 + bumper * 2, 0 + bumper))
+    move_bottom(0 + bumper * 2, start_x)
     draw_boy(400, 300)
 
 def move_circle():
@@ -70,9 +93,9 @@ def move_circle():
         draw_boy(x, y)
 
 while True:
-    move_rectangle()
-    # move_triangle()
-    move_circle()
+    # move_rectangle()
+    move_triangle()
+    # move_circle()
     break
 
 close_canvas()
