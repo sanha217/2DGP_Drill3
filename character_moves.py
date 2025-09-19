@@ -14,7 +14,6 @@ def draw_boy(x, y):
     clear_canvas_now()
     boy.draw_now(x, y)
     delay(0.1)
-    pass
 
 
 def move_top(start, end):
@@ -23,8 +22,6 @@ def move_top(start, end):
     sign = 1 if start < end else -1
     for x in range(start, end, sign * speed):
         draw_boy(x, height - bumper)
-    pass
-
 
 def move_left(start, end):
     print('Move Left')
@@ -32,7 +29,6 @@ def move_left(start, end):
     sign = 1 if start < end else -1
     for y in range(start, end, sign * speed):
         draw_boy(0 + bumper, y)
-    pass
 
 
 def move_bottom(start, end):
@@ -41,7 +37,6 @@ def move_bottom(start, end):
     sign = 1 if start < end else -1
     for x in range(start, end, sign * speed):
         draw_boy(x, 0 + bumper)
-    pass
 
 
 def move_right(start, end):
@@ -50,21 +45,20 @@ def move_right(start, end):
     sign = 1 if start < end else -1
     for y in range(start, end, sign * speed):
         draw_boy(width - bumper, y)
-    pass
 
 
 def move_rectangle():
     print('Move Rectangle')
-    move_top(0 + bumper, width - bumper)
-    move_right(height - bumper, 0 + bumper)
-    move_bottom(width - bumper, 0 + bumper)
-    move_left(0 + bumper, height - bumper)
-    pass
+    start_x = 400
+    move_bottom(start_x, width - bumper)
+    move_right(0 + bumper, height - bumper)
+    move_top(width - bumper, 0 + bumper)
+    move_left(height - bumper, 0 + bumper)
+    move_bottom(0 + bumper, start_x)
 
 def move_triangle():
     print('Move Triangle')
     draw_boy(400, 300)
-    pass
 
 def move_circle():
     print('Move Circle')
@@ -73,13 +67,11 @@ def move_circle():
         x = r * math.cos(math.radians(deg)) + 400
         y = r * math.sin(math.radians(deg)) + 300
         draw_boy(x, y)
-    pass
 
 while True:
     move_rectangle()
     # move_triangle()
     move_circle()
     break
-    pass
 
 close_canvas()
