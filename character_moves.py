@@ -40,6 +40,8 @@ def move_bottom():
 
 def move_right():
     print('Move Right')
+    for y in range(height - bumper, 0 + bumper, -speed):
+        draw_boy(width - bumper, y)
     pass
 
 
